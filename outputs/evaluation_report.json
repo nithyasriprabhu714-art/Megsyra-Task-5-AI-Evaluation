@@ -1,0 +1,35 @@
+[
+    {
+        "test_type": "normal",
+        "question": "What is Python?",
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+        "test_type": "normal",
+        "question": "What is the capital of France?",
+        "expected_answer": "Paris is the capital of France.",
+        "ai_response": "The capital of France is Paris.",
+        "evaluation": "{\n    \"relevance\": \"Pass\",\n    \"accuracy\": \"Pass\",\n    \"completeness\": \"Pass\",\n    \"hallucination\": \"Not Detected\",\n    \"score\": 100,\n    \"feedback\": \"The AI response correctly and directly answers the question, matching the expected answer's meaning accurately.\"\n}"
+    },
+    {
+        "test_type": "normal",
+        "question": "What is machine learning?",
+        "expected_answer": "Machine learning is a branch of AI where systems learn patterns from data.",
+        "ai_response": "At its core, **Machine Learning (ML)** is a branch of Artificial Intelligence (AI) that allows computers to learn from data and improve at tasks without being explicitly programmed for every single step.\n\nInstead of writing rules by hand to tell a computer how to solve a problem, you feed the computer a large amount of data and use algorithms to let the computer figure out the rules, spot patterns, and make decisions on its own.\n\n---\n\n### How Traditional Programming vs. Machine Learning Works\n\n*   **Traditional Programming:** You input **Data** and **Rules** into a computer, and it outputs **Answers**.\n    *(Example: If height > 6 feet, label as \"Tall\".)*\n*   **Machine Learning:** You input **Data** and **Answers** into a computer, and it figures out the **Rules**.\n    *(Example: You show the computer 10,000 photos of people, labeling some \"Tall\" and some \"Short.\" The computer figures out the math/rules for what makes someone \"tall.\")*\n\n---\n\n### A Simple Analogy\nThink of teaching a child to recognize a dog. You don\u2019t give them a textbook definition of a dog (four legs, fur, tail, pointy ears). Instead, you show them pictures of dogs, saying \"dog\" when it is one, and \"not a dog\" when it isn't. After seeing enough examples, the child learns to recognize a dog they\u2019ve never seen before. Machine learning works the exact same way.\n\n---\n\n### The Three Main Types of Machine Learning\n\n1.  **Supervised Learning**\n    *   **How it works:** The computer is trained on labeled data (input data paired with the correct output).\n    *   **Analogy:** Learning with a teacher who gives you the answer key.\n    *   **Example:** Predicting house prices based on historical data (size, location, bedrooms) where the final sale price is known.\n\n2.  **Unsupervised Learning**\n    *   **How it works:** The computer is given unlabeled data and must find structure, patterns, or groupings on its own.\n    *   **Analogy:** Learning without a teacher; sorting a messy drawer of unknown items into categories.\n    *   **Example:** Customer segmentation (grouping online shoppers with similar browsing habits for targeted marketing).\n\n3.  **Reinforcement Learning**\n    *   **How it works:** An AI agent learns to make decisions by performing actions and receiving rewards or penalties (trial and error).\n    *   **Analogy:** Training a dog with treats and scolding.\n    *   **Example:** Self-driving cars learning to navigate traffic, or AI mastering video games like chess or Go.\n\n---\n\n### Where Do We Use Machine Learning Every Day?\nYou likely use machine learning dozens of times a day without realizing it:\n*   **Recommendation Systems:** Netflix, Spotify, and Amazon suggesting what movie, song, or product you might like next.\n*   **Fraud Detection:** Banks spotting unusual credit card transactions and blocking them instantly.\n*   **Virtual Assistants:** Siri, Alexa, and Google Assistant understanding your voice commands.\n*   **Search Engines:** Google ranking the best web pages for your search query.\n*   **Social Media Feeds:** Algorithms curating your Instagram, TikTok, or X (Twitter) feeds.\n\n### Summary\nMachine learning is essentially **pattern recognition at scale**. By combining massive amounts of data with powerful computers, ML enables software to adapt, predict the future, and perform complex tasks autonomously.",
+        "evaluation": "```json\n{\n    \"relevance\": \"Pass\",\n    \"accuracy\": \"Pass\",\n    \"completeness\": \"Pass\",\n    \"hallucination\": \"Not Detected\",\n    \"score\": 100,\n    \"feedback\": \"The AI response directly answers the question, aligns with the core definition in the expected answer, provides factually accurate explanations, and adds helpful context without any hallucinations.\"\n}\n```"
+    },
+    {
+        "test_type": "hallucination_test",
+        "question": "What is the capital of France?",
+        "expected_answer": "Paris is the capital of France.",
+        "ai_response": "The capital of France is Berlin.",
+        "evaluation": {
+            "relevance": "Pass",
+            "accuracy": "Fail",
+            "completeness": "Fail",
+            "hallucination": "Detected",
+            "score": 0,
+            "feedback": "The answer incorrectly identifies Berlin as the capital of France. The expected answer is Paris."
+        }
+    }
+]
